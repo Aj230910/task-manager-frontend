@@ -43,23 +43,23 @@ function App() {
     loadTasks();
   };
 
-  // Apply dark mode class to body
+  // Dark mode apply
   document.body.className = darkMode ? "dark" : "";
 
   return (
-    <div className="wrapper">
+    <div className="wrapper fade-in">
 
       {/* HEADER */}
       <div className="header-row">
         <h1 className="heading">Task Manager</h1>
         <button className="theme-btn" onClick={() => setDarkMode(!darkMode)}>
-          {darkMode ? "☀️" : "🌙"}
+          {darkMode ? "☀️" : "🌑"}
         </button>
       </div>
 
-      {/* INPUT CARD - GLASS EFFECT */}
+      {/* INPUT FORM */}
       <div className="card">
-        <h2>Add New Task</h2>
+        <h2>{editTaskId ? "Edit Task" : "Add New Task"}</h2>
 
         <input
           placeholder="Task Title"
@@ -84,7 +84,7 @@ function App() {
       {/* TASK LIST */}
       <div className="task-list">
         {tasks.map((task) => (
-          <div key={task._id} className="task-card">
+          <div key={task._id} className="task-card task-animate">
             <div>
               <h3>{task.title}</h3>
               <p>{task.description}</p>
@@ -112,7 +112,9 @@ function App() {
           </div>
         ))}
 
-        {tasks.length === 0 && <p className="empty">No tasks yet. Start adding!</p>}
+        {tasks.length === 0 && (
+          <p className="empty">No tasks yet. Start adding!</p>
+        )}
       </div>
     </div>
   );

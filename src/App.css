@@ -11,9 +11,8 @@ body {
   transition: 0.3s ease;
 }
 
-/* DARK MODE (body updated from JS) */
 body.dark {
-  background: linear-gradient(135deg, #0a0a0a 0%, #1d1d1d 100%);
+  background: linear-gradient(135deg, #0b0b0b 0%, #1a1a1a 100%);
   color: white;
 }
 
@@ -38,6 +37,13 @@ body.dark {
   font-weight: 700;
 }
 
+.theme-btn {
+  background: transparent;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+}
+
 /* ========== GLASS CARD ========== */
 .card {
   padding: 20px;
@@ -50,10 +56,15 @@ body.dark {
   transition: 0.3s ease;
 }
 
-/* DARK MODE GLASS CARD */
 body.dark .card {
   background: rgba(20, 20, 20, 0.55);
   border: 1px solid rgba(60, 60, 60, 0.6);
+}
+
+/* Hover Glow */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
 /* ========== INPUTS ========== */
@@ -69,7 +80,7 @@ body.dark .card {
 
 .input:focus {
   border-color: #4a90e2;
-  box-shadow: 0 0 4px #4a90e2;
+  box-shadow: 0 0 5px #4a90e2;
 }
 
 body.dark .input {
@@ -78,7 +89,7 @@ body.dark .input {
   color: white;
 }
 
-/* ========== ADD BUTTON ========== */
+/* ========== BUTTON PRIMARY ========== */
 .btn-primary {
   width: 100%;
   padding: 12px;
@@ -88,11 +99,15 @@ body.dark .input {
   border-radius: 12px;
   font-size: 17px;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.2s;
 }
 
 .btn-primary:hover {
   transform: scale(1.02);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
 }
 
 /* ========== TASK CARD ========== */
@@ -105,13 +120,39 @@ body.dark .input {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: 0.25s ease;
 }
 
 body.dark .task-card {
   background: #1e1e1e;
 }
 
+.task-card:hover {
+  transform: scale(1.02);
+}
+
+/* ========== TASK ANIMATION ========== */
+.task-animate {
+  animation: taskEntry 0.4s ease forwards;
+}
+
+@keyframes taskEntry {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 /* ========== ACTION BUTTONS ========== */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
 .btn-edit,
 .btn-delete {
   padding: 6px 12px;
@@ -150,17 +191,18 @@ body.dark .empty {
   color: #aaa;
 }
 
-/* ========== RESPONSIVE ========== */
-@media (max-width: 500px) {
-  .wrapper {
-    padding: 10px;
-  }
+/* ========== PAGE FADE-IN ========== */
+.fade-in {
+  animation: fadeIn 0.7s ease forwards;
+}
 
-  .card {
-    padding: 18px;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
-
-  .task-card {
-    padding: 14px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
