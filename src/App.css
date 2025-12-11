@@ -1,38 +1,166 @@
-.App {
-  text-align: center;
+/* ========== GLOBAL STYLE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%);
+  transition: 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* DARK MODE (body updated from JS) */
+body.dark {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1d1d1d 100%);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* ========== WRAPPER ========== */
+.wrapper {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ========== HEADER ========== */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.heading {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ========== GLASS CARD ========== */
+.card {
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  margin-bottom: 25px;
+  transition: 0.3s ease;
+}
+
+/* DARK MODE GLASS CARD */
+body.dark .card {
+  background: rgba(20, 20, 20, 0.55);
+  border: 1px solid rgba(60, 60, 60, 0.6);
+}
+
+/* ========== INPUTS ========== */
+.input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  margin-bottom: 12px;
+  transition: 0.2s ease;
+}
+
+.input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 4px #4a90e2;
+}
+
+body.dark .input {
+  background: #2b2b2b;
+  border: 1px solid #555;
+  color: white;
+}
+
+/* ========== ADD BUTTON ========== */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #4285f4, #1768e5);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+}
+
+/* ========== TASK CARD ========== */
+.task-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.dark .task-card {
+  background: #1e1e1e;
+}
+
+/* ========== ACTION BUTTONS ========== */
+.btn-edit,
+.btn-delete {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-edit {
+  background: #ffe28a;
+}
+
+.btn-edit:hover {
+  background: #ffd45f;
+}
+
+.btn-delete {
+  background: #ff5b5b;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #e14242;
+}
+
+/* ========== EMPTY MESSAGE ========== */
+.empty {
+  text-align: center;
+  color: #555;
+  margin-top: 15px;
+}
+
+body.dark .empty {
+  color: #aaa;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 500px) {
+  .wrapper {
+    padding: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .card {
+    padding: 18px;
+  }
+
+  .task-card {
+    padding: 14px;
   }
 }
